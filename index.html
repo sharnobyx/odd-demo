@@ -763,7 +763,7 @@ body::after{content:"";position:fixed;inset:-60%;z-index:49;pointer-events:none;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PLAY='<svg viewBox="0 0 24 24"><path d="M5 2.5l17 9.5-17 9.5z"/></svg>';
   function pad(n){return n<10?'0'+n:''+n}
-  var instances=[];
+  var instances=[];var CDN='https://cdn.jsdelivr.net/gh/sharnobyx/odd-demo@8304a564c54651c45ea892fa514a04aa4c00d0cb/';
 
   // ---- shared vertical lightbox ----
   var lb=document.getElementById('lb'),stage=document.getElementById('lbStage'),curList=[],cur=0,curInst=null;
@@ -771,7 +771,7 @@ body::after{content:"";position:fixed;inset:-60%;z-index:49;pointer-events:none;
   function clearMedia(){var m=stage.querySelector('video');if(m){m.pause();m.removeAttribute('src');m.load();m.remove()}}
   function show(i){
     var it=curList[i];cur=i;clearMedia();
-    var m=document.createElement('video');m.controls=true;m.autoplay=true;m.playsInline=true;m.preload='auto';m.poster='https://cdn.jsdelivr.net/gh/sharnobyx/odd-demo@8304a564c54651c45ea892fa514a04aa4c00d0cb/'+it.id+'-poster.jpg';m.src='https://cdn.jsdelivr.net/gh/sharnobyx/odd-demo@8304a564c54651c45ea892fa514a04aa4c00d0cb/'+it.id+'.mp4';m.setAttribute('controlsList','nodownload');
+    var m=document.createElement('video');m.controls=true;m.autoplay=true;m.playsInline=true;m.preload='auto';m.poster=CDN+it.id+'-poster.jpg';m.src=CDN+it.id+'.mp4';m.setAttribute('controlsList','nodownload');
     stage.insertBefore(m,stage.firstChild);
     tEl.textContent=it.t;mEl.textContent=it.c;eEl.textContent=pad(i+1)+' / '+pad(curList.length);
     var p=m.play();if(p&&p.catch)p.catch(function(){});
@@ -797,14 +797,14 @@ body::after{content:"";position:fixed;inset:-60%;z-index:49;pointer-events:none;
     items.forEach(function(it,k){
       var el=document.createElement('div');el.className='rc'+(k>=5?' far':'');el.style.setProperty('--k',k);el.tabIndex=0;el.setAttribute('role','button');
       el.setAttribute('aria-label','Open '+it.t);
-      el.innerHTML='<img class="pi" src="'+it.id+'-poster.jpg" alt="" loading="lazy" decoding="async"><span class="shade"></span><span class="tag">'+it.c+'</span><span class="no">'+pad(k+1)+'</span><span class="ttl"><b>'+it.t+'</b><i aria-hidden="true">'+PLAY+'</i></span>';
+      el.innerHTML='<img class="pi" src="'+CDN+it.id+'-poster.jpg" alt="" loading="lazy" decoding="async"><span class="shade"></span><span class="tag">'+it.c+'</span><span class="no">'+pad(k+1)+'</span><span class="ttl"><b>'+it.t+'</b><i aria-hidden="true">'+PLAY+'</i></span>';
       var c={el:el,it:it,k:k,v:null};inst.cards.push(c);track.appendChild(el);
       el.addEventListener('click',function(){if(dragged){dragged=false;return}if(!inst.isOpen)inst.open();else openLB(inst,k)});
       el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
     });
 
     function mount(c){
-      if(c.v||reduce)return;var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.src=c.'https://cdn.jsdelivr.net/gh/sharnobyx/odd-demo@8304a564c54651c45ea892fa514a04aa4c00d0cb/'+it.id+'.mp4';v.style.opacity=0;
+      if(c.v||reduce)return;var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.src=CDN+c.it.id+'.mp4';v.style.opacity=0;
       v.addEventListener('playing',function(){v.style.opacity=1});c.el.insertBefore(v,c.el.querySelector('.shade'));c.v=v;
     }
     function want(c,on){if(on){mount(c);if(c.v){var p=c.v.play();if(p&&p.catch)p.catch(function(){})}}else if(c.v&&!c.v.paused)c.v.pause()}
