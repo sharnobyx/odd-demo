@@ -536,6 +536,19 @@ body::after{inset:0 !important;animation:none !important;mix-blend-mode:normal !
   #lb .lb-nav.next{right:68px}
   #lb.one .lb-nav{display:none}
 }
+/* film cards: the desktop scroll offset must never carry into narrow layouts */
+@media(max-width:1100px){.film{translate:none !important}}
+/* header button keeps its label on phones */
+@media(max-width:760px){
+  .nav .wrap{gap:8px}
+  .nav .wrap .navr{padding:0 4px 0 14px;font-size:12px;white-space:nowrap;flex:none}
+  .nav .wrap .navr .t{display:inline}
+  .nav .wrap .navr .go{margin-left:4px}
+}
+@media(max-width:359px){
+  .nav .wrap .navr{padding:0 14px;font-size:11px}
+  .nav .wrap .navr .go{display:none}
+}
 
 /* ===== DEMO v10: loop-only cards + partner logo ===== */
 /* a looping clip is shown as footage running on a phone: bezel, camera island, self-filling bar */
@@ -562,7 +575,7 @@ body::after{inset:0 !important;animation:none !important;mix-blend-mode:normal !
   <div class="wrap">
     <a class="brand" href="#top" aria-label="ODD Studios home"><img src="odd-mark.png" alt=""><span>STUDIOS</span></a>
     <nav class="links" aria-label="Main">
-      <a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="deck.html">Deck</a>
+      <a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a>
     </nav>
     <a class="navr" href="https://wa.me/201009374147" target="_blank" rel="noopener"><span class="t">Start a project</span><span class="go"><svg class="ic" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
   </div>
@@ -775,7 +788,7 @@ body::after{inset:0 !important;animation:none !important;mix-blend-mode:normal !
         <a href="https://instagram.com/byoddstudios" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".5" fill="currentColor"/></svg></a>
         <a href="https://wa.me/201009374147" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" viewBox="0 0 16 16"><path d="M3 13.5l.8-2.6A5.6 5.6 0 1 1 6 13.1z"/><path d="M6.2 5.6c.2 1.7 2 3.8 4 4.2l.8-1-1.2-.7-.6.6c-.8-.3-1.6-1.1-1.9-1.9l.6-.6-.7-1.2z"/></svg></a>
       </div>
-      <nav class="chips" aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="deck.html">Deck</a></nav>
+      <nav class="chips" aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a></nav>
     </div>
     <div class="copyr"><span>&copy; 2026 ODD Studios</span><span>@byoddstudios</span><span>Egypt / Bahrain</span></div>
   </div>
@@ -1004,7 +1017,7 @@ body::after{inset:0 !important;animation:none !important;mix-blend-mode:normal !
   var nav=document.getElementById('nav'),wrap=nav&&nav.querySelector('.wrap');if(!wrap)return;
   var b=document.createElement('button');b.type='button';b.className='mbtn';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span>';wrap.appendChild(b);
   var m=document.createElement('nav');m.className='mmenu';m.setAttribute('aria-label','Mobile');
-  m.innerHTML='<a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="deck.html">Deck</a><a href="#contact">Contact</a>';
+  m.innerHTML='<a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>';
   document.body.appendChild(m);
   function set(on){m.classList.toggle('on',on);nav.classList.toggle('menu-open',on);b.setAttribute('aria-expanded',on);document.documentElement.style.overflow=on?'hidden':'';var l=window.__lenis;if(l){on?l.stop():l.start()}}
   b.onclick=function(){set(!m.classList.contains('on'))};
